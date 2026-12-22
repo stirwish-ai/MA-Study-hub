@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self';
+    img-src 'self' data: https:;
+    connect-src 'self';
+    object-src 'none';
+    base-uri 'self';
+  " />
+  <title>Hero Academy — Pre-Cambridge</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">HA</span>
+      <div>
+        <h1>Hero Academy</h1>
+        <small id="rankLabel">Recruit • 0 XP</small>
+      </div>
+    </div>
+    <div class="stats">
+      <span id="streakPill">🔥 0d</span>
+      <span id="starsPill">⭐ 0</span>
+      <select id="stageSelect" aria-label="Stage"></select>
+    </div>
+  </header>
+
+  <nav class="tabs" id="navTabs">
+    <button data-view="home" class="active">HQ</button>
+    <button data-view="library">Books</button>
+    <button data-view="lab">Practice Lab</button>
+    <button data-view="parent">Teacher/Parent</button>
+  </nav>
+
+  <main id="app" class="container"></main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button id="closeModal" type="button">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
