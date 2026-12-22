@@ -1,216 +1,26 @@
 const SYLLABUS_DATA = {
   stages: [
-    { id: "all", label: "All Stages" },
-    { id: "EY", label: "Nursery" },
-    { id: "PRI", label: "Primary" },
-    { id: "OL", label: "O-Level / IGCSE" },
-    { id: "AL", label: "A-Level" }
+    { id: "all", label: "All" }, { id: "EY", label: "Nursery" },
+    { id: "PRI", label: "Primary" }, { id: "OL", label: "O-Level" }, { id: "AL", label: "A-Level" }
   ],
   subjects: [
-    {
-      id: "ey-foundations",
-      stage: "EY",
-      code: "EY-01",
-      title: "Early Literacy & Numeracy",
-      lessons: [
-        {
-          id: "ey-phonics-1",
-          title: "Initial Sounds & Blending",
-          summary: "Parent-guided sound recognition using everyday objects and short spoken blends.",
-          keyPoints: [
-            "Say pure letter sounds rather than letter names first.",
-            "Practice 5 minutes daily with 3 familiar objects."
-          ]
-        }
-      ],
-      questions: [
-        {
-          id: "q-ey-1",
-          type: "short",
-          prompt: "Parent check: Which starting sound does 'apple' begin with?",
-          keywords: ["a", "ah", "/a/"],
-          markScheme: "1 mark: Short /a/ sound."
-        }
-      ]
-    },
-    {
-      id: "pri-science",
-      stage: "PRI",
-      code: "PRI-SCI",
-      title: "Primary Science",
-      lessons: [
-        {
-          id: "pri-states",
-          title: "Solids, Liquids & Gases",
-          summary: "Everyday properties, melting, freezing, and evaporation in familiar contexts.",
-          keyPoints: [
-            "Solids keep a fixed shape; liquids take the shape of their container.",
-            "Heating can change state."
-          ]
-        }
-      ],
-      questions: [
-        {
-          id: "q-pri-1",
-          type: "mcq",
-          prompt: "Which state of matter spreads to fill its container?",
-          options: ["Gas", "Solid", "Fixed crystal", "Core"],
-          answer: 0,
-          markScheme: "1 mark: Gas particles move apart to fill available space."
-        }
-      ]
-    },
-    {
-      id: "bio-ol",
-      stage: "OL",
-      code: "0610 / 5090",
-      title: "Biology",
-      lessons: [
-        {
-          id: "bio-enzymes",
-          title: "Enzymes & Active Site Specificity",
-          summary: "Globular proteins act as biological catalysts; extreme pH or temperature alters the active site.",
-          keyPoints: [
-            "Active site shape matches specific substrates.",
-            "Denaturation permanently changes tertiary structure."
-          ]
-        },
-        {
-          id: "bio-transport",
-          title: "Osmosis & Active Transport",
-          summary: "Movement of water down a water potential gradient vs. movement against a gradient using ATP.",
-          keyPoints: [
-            "Plasmolysis occurs in plant cells in concentrated solutions.",
-            "Root hair cells rely on mitochondria for mineral uptake."
-          ]
-        }
-      ],
-      questions: [
-        {
-          id: "q-bio-1",
-          type: "mcq",
-          prompt: "What happens to an enzyme above its optimum temperature?",
-          options: [
-            "Active site denatures",
-            "Substrate turns into lipid",
-            "Activation energy becomes zero",
-            "pH drops to 0"
-          ],
-          answer: 0,
-          markScheme: "1 mark: Permanent change to active site shape."
-        },
-        {
-          id: "q-bio-2",
-          type: "short",
-          prompt: "State one organelle abundant in cells performing high rates of active transport.",
-          keywords: ["mitochondria", "mitochondrion"],
-          markScheme: "1 mark: Mitochondria (supply ATP required for carrier proteins)."
-        }
-      ]
-    },
-    {
-      id: "chem-ol",
-      stage: "OL",
-      code: "0620 / 5070",
-      title: "Chemistry",
-      lessons: [
-        {
-          id: "chem-acids-alkalis",
-          title: "Acids, Alkalis & Neutralisation",
-          summary: "Proton donors vs. hydroxide sources; ionic neutralisation H+(aq) + OH-(aq) -> H2O(l).",
-          keyPoints: [
-            "Strong acids dissociate completely in water.",
-            "Titration determines exact equivalence points."
-          ]
-        }
-      ],
-      questions: [
-        {
-          id: "q-chem-1",
-          type: "mcq",
-          prompt: "Which ionic equation represents all aqueous acid-alkali neutralisations?",
-          options: [
-            "H+(aq) + OH-(aq) -> H2O(l)",
-            "Na+(aq) + Cl-(aq) -> NaCl(s)",
-            "2H+(aq) + CO3(2-) -> H2O + CO2",
-            "H2(g) + O2(g) -> H2O(l)"
-          ],
-          answer: 0,
-          markScheme: "1 mark: Spectator ions cancel; hydrogen and hydroxide ions form liquid water."
-        },
-        {
-          id: "q-chem-2",
-          type: "short",
-          prompt: "Write the formula of the ion common to all aqueous acids.",
-          keywords: ["h+", "hydrogen", "proton"],
-          markScheme: "1 mark: H+."
-        }
-      ]
-    },
-    {
-      id: "math-ol",
-      stage: "OL",
-      code: "0580",
-      title: "Mathematics",
-      lessons: [
-        {
-          id: "math-quadratics-trig",
-          title: "Quadratics, Coordinate Geometry, Trig & Bearings",
-          summary: "Factorising quadratics alongside right-triangle ratios and three-figure clockwise bearings.",
-          keyPoints: [
-            "Bearings are 3 digits measured clockwise from North.",
-            "Complete the square to read turning points."
-          ]
-        }
-      ],
-      questions: [
-        {
-          id: "q-math-1",
-          type: "mcq",
-          prompt: "Factorise x^2 - 5x - 14.",
-          options: [
-            "(x - 7)(x + 2)",
-            "(x + 7)(x - 2)",
-            "(x - 14)(x + 1)",
-            "(x - 7)(x - 2)"
-          ],
-          answer: 0,
-          markScheme: "1 mark: -7 * 2 = -14 and -7 + 2 = -5."
-        },
-        {
-          id: "q-math-2",
-          type: "short",
-          prompt: "From which direction are three-figure bearings measured?",
-          keywords: ["north"],
-          markScheme: "1 mark: Clockwise from North."
-        }
-      ]
-    },
-    {
-      id: "bio-al",
-      stage: "AL",
-      code: "9700",
-      title: "A-Level Biology",
-      lessons: [
-        {
-          id: "al-cell-signalling",
-          title: "Membrane Transport & Cell Signalling",
-          summary: "Carrier kinetics, water potential components, and receptor-mediated responses.",
-          keyPoints: [
-            "Facilitated diffusion plateaus at saturation.",
-            "Evaluate experimental controls in data questions."
-          ]
-        }
-      ],
-      questions: [
-        {
-          id: "q-al-1",
-          type: "short",
-          prompt: "Why does the rate of facilitated diffusion plateau at high substrate concentration?",
-          keywords: ["carrier", "channel", "saturated", "saturation"],
-          markScheme: "1 mark: All carrier/channel proteins are saturated (working at Vmax)."
-        }
-      ]
-    }
+    { id: "ey-lit", stage: "EY", code: "EY-01", book: "Phonics Guide", title: "Phonics",
+      lessons: [{ id: "ey-l1", title: "Blending Sounds", summary: "Oral blending of CVC words.", videoUrl: "", keyPoints: ["Pure consonant sounds", "c-a-t -> cat"] }],
+      questions: [{ id: "ey-q1", type: "mcq", prompt: "Sides on a triangle?", options: ["3", "4", "5"], answer: 0, markScheme: "3 sides." }] },
+    { id: "pri-m", stage: "PRI", code: "0096", book: "Primary Maths", title: "Maths",
+      lessons: [{ id: "pri-l1", title: "Fractions", summary: "Compare unit fractions.", videoUrl: "", keyPoints: ["1/2 > 1/4", "Align decimals"] }],
+      questions: [{ id: "pri-q1", type: "mcq", prompt: "Largest fraction?", options: ["1/2", "1/5", "1/8"], answer: 0, markScheme: "1/2 is largest." }] },
+    { id: "bio-ol", stage: "OL", code: "0610/5090", book: "IGCSE/O-Level Biology", title: "Biology",
+      lessons: [{ id: "bio-l1", title: "Enzymes", summary: "Active site specificity & denaturation.", videoUrl: "", keyPoints: ["Complementary active site", "High heat denatures"] }],
+      questions: [{ id: "bio-q1", type: "short", prompt: "Organelle supplying ATP?", keywords: ["mitochondria"], markScheme: "Mitochondria." }] },
+    { id: "chem-ol", stage: "OL", code: "0620/5070", book: "IGCSE/O-Level Chemistry", title: "Chemistry",
+      lessons: [{ id: "chem-l1", title: "Acids & Alkalis", summary: "Neutralisation & titration.", videoUrl: "", keyPoints: ["H+ + OH- -> H2O", "Strong acids dissociate fully"] }],
+      questions: [{ id: "chem-q1", type: "short", prompt: "Acidic ion in water?", keywords: ["h+", "hydrogen"], markScheme: "H+." }] },
+    { id: "math-ol", stage: "OL", code: "0580/4024", book: "IGCSE/O-Level Maths", title: "Maths",
+      lessons: [{ id: "math-l1", title: "Quadratics & Bearings", summary: "Factorising, trig & 3-figure bearings.", videoUrl: "", keyPoints: ["Bearings clockwise from North", "Check by expanding"] }],
+      questions: [{ id: "math-q1", type: "mcq", prompt: "Factorise x^2 - 5x - 14", options: ["(x-7)(x+2)", "(x+7)(x-2)"], answer: 0, markScheme: "-7*2=-14, -7+2=-5." }] },
+    { id: "bio-al", stage: "AL", code: "9700", book: "A-Level Biology", title: "A-Level Bio",
+      lessons: [{ id: "al-l1", title: "Membranes", summary: "Carrier saturation & water potential.", videoUrl: "", keyPoints: ["Plateaus at Vmax", "Use negative controls"] }],
+      questions: [{ id: "al-q1", type: "short", prompt: "Why does uptake plateau?", keywords: ["carrier", "saturated"], markScheme: "Carrier saturation." }] }
   ]
 };
