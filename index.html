@@ -2,33 +2,63 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0c1219" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MA Learning Hub</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">MA</span>
       <div>
-        <p class="eyebrow">EY · PRI · O-Level · A-Level</p>
-        <h1 class="brand-title">MA Learning Hub</h1>
+        <h1>MA Learning Hub</h1>
+        <p class="sub">Nursery–G7 · O-Level · AS &amp; A-Level</p>
       </div>
-      <div class="topbar-actions">
-        <span id="roleBadge" class="role-badge">Student</span>
-        <button id="themeToggle" class="ghost-btn" type="button">Theme</button>
+    </div>
+    <div class="row">
+      <button type="button" id="load-stage-btn" class="btn silver">Load Stage</button>
+      <button type="button" id="clear-cache-btn" class="btn ghost">Reset</button>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="card">
+      <h2>Packs (26)</h2>
+      <div id="stage-tabs" class="tabs">
+        <button type="button" data-stage="ALL" class="tab active">All</button>
+        <button type="button" data-stage="EY" class="tab">EY</button>
+        <button type="button" data-stage="PRI" class="tab">PRI</button>
+        <button type="button" data-stage="LS" class="tab">LS</button>
+        <button type="button" data-stage="OL" class="tab">OL</button>
+        <button type="button" data-stage="AL" class="tab">AL</button>
       </div>
-    </header>
-    <main id="viewContainer" class="view-container" aria-live="polite"></main>
-    <nav class="bottom-nav" aria-label="Primary navigation">
-      <button class="nav-btn active" data-tab="learn" type="button">Learn</button>
-      <button class="nav-btn" data-tab="quiz" type="button">Quiz</button>
-      <button class="nav-btn" data-tab="reports" type="button">Reports</button>
-      <button class="nav-btn" data-tab="studio" type="button">Roles &amp; Packs</button>
-    </nav>
-  </div>
-  <script src="data.js"></script>
+      <div id="catalog" class="catalog"></div>
+      <div class="import-box">
+        <textarea id="import-pack-json" rows="3" placeholder='{"subjects":[...]}'></textarea>
+        <button type="button" id="import-pack-btn" class="btn gold full">Merge JSON</button>
+      </div>
+    </aside>
+    <section class="stack">
+      <div id="subject-header" class="card"><h2>Select a subject pack</h2></div>
+      <div class="card filters">
+        <select id="filter-level"><option value="">All Levels</option><option value="AS">AS</option><option value="A2">A2</option></select>
+        <select id="filter-code"><option value="">All Codes</option></select>
+        <select id="filter-paper"><option value="">All Papers</option></select>
+        <select id="filter-topic"><option value="">All Topics</option></select>
+        <div class="row">
+          <input id="shard-name" type="text" value="q1" placeholder="Shard" />
+          <button type="button" id="load-shard-btn" class="btn silver">Shard</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <section class="card"><h3>Syllabus</h3><ul id="syllabus-list" class="list"></ul></section>
+        <section class="card">
+          <div class="head-row"><h3>Questions</h3><span id="score-badge" class="badge">0 / 0</span></div>
+          <div id="questions-list" class="list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
   <script src="app.js"></script>
 </body>
 </html>
