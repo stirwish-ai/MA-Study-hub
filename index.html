@@ -13,11 +13,12 @@
       <span class="mark">MA</span>
       <div>
         <h1>MA Learning Hub</h1>
-        <p class="sub">Little Kids to A-Level · Easy Study &amp; Practice</p>
+        <p class="sub">Little Kids to A-Level · Voice, Topics, Papers &amp; Labs</p>
       </div>
     </div>
     <div class="row">
-      <button type="button" id="load-stage-btn" class="btn silver">Load Class</button>
+      <span id="timer-badge" class="badge">Timer: Off</span>
+      <button type="button" id="start-timer-btn" class="btn silver">10m Test</button>
       <button type="button" id="clear-cache-btn" class="btn ghost">Start Over</button>
     </div>
   </header>
@@ -33,33 +34,39 @@
         <button type="button" data-stage="AL" class="tab">A-Level</button>
       </div>
       <div id="catalog" class="catalog"></div>
-      <details class="import-box">
-        <summary>Teacher / Parent Pack Paste</summary>
-        <textarea id="import-pack-json" rows="3" placeholder='Paste JSON pack here...'></textarea>
-        <button type="button" id="import-pack-btn" class="btn gold full">Add Pack</button>
-      </details>
     </aside>
     <section class="stack">
-      <div id="subject-header" class="card"><h2>Pick a subject to start</h2><p class="meta">Tap any subject on the left to open its topics and practice.</p></div>
+      <div id="subject-header" class="card"><h2>Pick a subject to start</h2><p class="meta">Tap any subject to open chapters, voice, and practice.</p></div>
+      <div class="card row">
+        <strong>Voice:</strong>
+        <button type="button" id="voice-play-btn" class="btn gold">Listen</button>
+        <button type="button" id="voice-slow-btn" class="btn silver">Slow</button>
+        <button type="button" id="voice-stop-btn" class="btn ghost">Stop</button>
+        <span id="voice-status" class="meta">Ready</span>
+      </div>
+      <div id="tool-tabs" class="tabs">
+        <button type="button" data-tool="practice" class="tab active">Topical &amp; Yearly</button>
+        <button type="button" data-tool="quiz" class="tab">Timed Quiz</button>
+        <button type="button" data-tool="textbook" class="tab">Textbook &amp; Notes</button>
+        <button type="button" data-tool="formulas" class="tab">Formulas</button>
+        <button type="button" data-tool="crossword" class="tab">Crossword</button>
+        <button type="button" data-tool="lab" class="tab">Virtual Lab</button>
+      </div>
       <div id="filters-bar" class="card filters">
-        <select id="filter-level"><option value="">All Parts</option><option value="AS">AS Year</option><option value="A2">A2 Year</option></select>
-        <select id="filter-code"><option value="">All Codes</option></select>
+        <select id="filter-level"><option value="">All Parts</option><option value="AS">AS</option><option value="A2">A2</option></select>
+        <select id="filter-year"><option value="">All Years</option></select>
         <select id="filter-paper"><option value="">All Papers</option></select>
         <select id="filter-topic"><option value="">All Topics</option></select>
-        <div class="row">
-          <input id="shard-name" type="text" value="q1" placeholder="Set (e.g. q1)" />
-          <button type="button" id="load-shard-btn" class="btn silver">More Questions</button>
-        </div>
       </div>
       <div class="grid-2">
-        <section class="card"><h3>Topics</h3><ul id="syllabus-list" class="list"></ul></section>
+        <section class="card"><h3>Chapters</h3><ul id="syllabus-list" class="list"></ul></section>
         <section class="card">
-          <div class="head-row"><h3>Practice</h3><span id="score-badge" class="badge">Score: 0 / 0</span></div>
-          <div id="questions-list" class="list"></div>
+          <div class="head-row"><h3 id="tool-title">Topical &amp; Yearly</h3><span id="score-badge" class="badge">Score: 0 / 0</span></div>
+          <div id="tool-stage" class="list" style="margin-top:.65rem"></div>
         </section>
       </div>
     </section>
   </main>
-  <script src="app.js"></script>
+  <script src="bank.js"></script><script src="studio.js"></script><script src="app.js"></script>
 </body>
 </html>
