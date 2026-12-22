@@ -1,4 +1,4 @@
-const STORAGE_KEY = "ma_learning_hub_gold_v5";
+const STORAGE_KEY = "ma_learning_hub_gold_v7";
 const PACK_IDS = ["ey-lit","ey-num","ey-env","pri-eng","pri-math","pri-sci","pri-sst","pri-lang","ls-sci","ls-hum","bio-ol","chem-ol","cs-ol","math-ol","phys-ol","bus-ol","acc-ol","econ-ol","bio-al","chem-al","cs-al","math-al","phys-al","bus-al","acc-al","econ-al"];
 const LABELS = { "ey-lit":"Reading & ABC","ey-num":"Counting & Shapes","ey-env":"World Around Us","pri-eng":"English","pri-math":"Maths","pri-sci":"Science","pri-sst":"Social Studies","pri-lang":"Urdu & Islamiyat","ls-sci":"Science","ls-hum":"History & Geography","bio-ol":"Biology","chem-ol":"Chemistry","cs-ol":"Computer","math-ol":"Maths","phys-ol":"Physics","bus-ol":"Business","acc-ol":"Accounting","econ-ol":"Economics","bio-al":"Biology","chem-al":"Chemistry","cs-al":"Computer","math-al":"Maths","phys-al":"Physics","bus-al":"Business","acc-al":"Accounting","econ-al":"Economics" };
 const STAGE_NAMES = { EY:"Little Kids", PRI:"Primary", LS:"Middle School", OL:"O-Level", AL:"A-Level" };
@@ -16,9 +16,9 @@ const mergeById = (a = [], b = [], k = "id") => { const m = new Map(a.filter((x)
 
 function mergeSubject(inc) {
   if (!inc?.id) return null;
-  const id = normId(inc.id), bankQs = window.MA_BANK?.[id] || [];
-  const cur = hubState.subjects[id] || { id, stage: inferStage(id), title: LABELS[id] || id, syllabus: [], questions: [], codes: [] };
-  const merged = { ...cur, ...inc, id, stage: inc.stage || cur.stage || inferStage(id), syllabus: mergeById(cur.syllabus, inc.syllabus, "unit"), questions: mergeById(mergeById(bankQs, cur.questions, "id"), inc.questions, "id") };
+  const id = normId(inc.id), bankQs = window.MA_BANK?.[id] || [], seedSyl = window.MA_SYLLABUS?.[id] || [];
+  const cur = hubState.subjects[id] || { id, stage: inferStage(id), title: LABELS[id] || id, syllabus: seedSyl, questions: [], codes: [] };
+  const merged = { ...cur, ...inc, id, stage: inc.stage || cur.stage || inferStage(id), syllabus: mergeById(mergeById(seedSyl, cur.syllabus, "unit"), inc.syllabus, "unit"), questions: mergeById(mergeById(bankQs, cur.questions, "id"), inc.questions, "id") };
   hubState.subjects[id] = merged; saveState(); return merged;
 }
 
@@ -52,17 +52,18 @@ function renderCatalog() {
 
 function renderWorkspace() {
   const s = hubState.subjects[hubState.activeId]; if (!s) return;
-  const stage = inferStage(s.id);
+  const stage = inferStage(s.id), std = window.MA_STANDARDS?.[s.id] || {};
   $("filters-bar").classList.toggle("hide-advanced", stage === "EY" || stage === "PRI" || stage === "LS");
   document.querySelectorAll("#tool-tabs .tab").forEach((b) => b.classList.toggle("active", b.dataset.tool === hubState.activeTool));
-  const years = new Set(), papers = new Set(), topics = new Set();
+  const years = new Set(), papers = new Set(std.papers || []), topics = new Set();
   (s.syllabus || []).forEach((u) => (u.papers || []).forEach((p) => papers.add(p)));
   (s.questions || []).forEach((q) => { q.year && years.add(String(q.year)); q.paper && papers.add(q.paper); q.topicTag && topics.add(q.topicTag); });
   fillSelect("filter-year", years, "All Years"); fillSelect("filter-paper", papers, "All Papers"); fillSelect("filter-topic", topics, "All Topics");
   const f = hubState.filters;
   const syl = (s.syllabus || []).filter((u) => (!f.level || !u.level || u.level === f.level) && (!f.paper || !u.papers?.length || u.papers.includes(f.paper)));
   const qs = (s.questions || []).filter((q) => (!f.level || !q.level || q.level === f.level) && (!f.year || String(q.year) === f.year) && (!f.paper || !q.paper || q.paper === f.paper) && (!f.topicTag || q.topicTag === f.topicTag));
-  $("subject-header").innerHTML = `<h2>${LABELS[s.id] || s.title} <span class="muted">· ${STAGE_NAMES[stage]}</span></h2><p class="meta">${syl.length} chapters · ${qs.length} questions</p>`;
+  const codeText = std.code ? ` · ${std.board || ""} ${std.code}` : "";
+  $("subject-header").innerHTML = `<h2>${LABELS[s.id] || s.title} <span class="muted">· ${STAGE_NAMES[stage]}${codeText}</span></h2><p class="meta">${syl.length} chapters · ${qs.length} questions</p>`;
   $("syllabus-list").innerHTML = syl.length ? syl.map((u) => `<li class="syl-item" data-speak="Chapter ${u.unit}: ${u.name}"><strong>${u.unit}. ${u.name}</strong><div class="meta">Tap to listen</div></li>`).join("") : `<li class="muted">Chapters from JSON pack.</li>`;
   $("tool-title").textContent = TOOL_TITLES[hubState.activeTool] || "Study";
   const stageEl = $("tool-stage");
@@ -70,6 +71,7 @@ function renderWorkspace() {
   MA_STUDIO.bindStage(stageEl, { questions: qs, answers: hubState.answers, onGrade: gradeQuestion, state: hubState, onStateChange: saveState, rerender: renderWorkspace });
   const shown = hubState.activeTool === "quiz" ? qs.slice(0, 10) : qs;
   $("score-badge").textContent = `Score: ${shown.filter((q) => hubState.answers[q.id]?.ok).length} / ${shown.length}`;
+  if (["EY","PRI","LS"].includes(stage) && shown[0]) speakLesson(`${shown[0].topicTag}. ${shown[0].prompt}`, 0.88);
 }
 
 function startTimer() {
@@ -78,7 +80,11 @@ function startTimer() {
   tick(); timerId = setInterval(tick, 1000);
 }
 
-async function selectPack(id) { hubState.activeId = normId(id); saveState(); renderCatalog(); await fetchPack(hubState.activeId); renderWorkspace(); }
+async function selectPack(id) {
+  hubState.activeId = normId(id); saveState(); renderCatalog(); await fetchPack(hubState.activeId); renderWorkspace();
+  const s = hubState.subjects[hubState.activeId];
+  if (s && ["EY","PRI","LS"].includes(inferStage(s.id))) speakLesson(`${LABELS[s.id] || s.title}. ${(s.syllabus || []).map((u) => u.name).join(". ")}`, 0.85);
+}
 
 function bindEvents() {
   $("stage-tabs").onclick = (e) => { const t = e.target.closest("[data-stage]"); if (!t) return; hubState.activeStage = t.dataset.stage; document.querySelectorAll("#stage-tabs .tab").forEach((x) => x.classList.toggle("active", x === t)); renderCatalog(); };
